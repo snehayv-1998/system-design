@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  test-read-scaling-demo:
+  test-java-demos:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -21,5 +21,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - name: Run tests
+      - name: Test read scaling demo
         run: mvn --batch-mode test -f read-scaling-demo/pom.xml
+      - name: Test GraphQL demo
+        run: mvn --batch-mode test -f graphql-java-demo/pom.xml

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple WebSocket Chat</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+</head>
+<body>
+    <h1>WebSocket Chat</h1>
+    <input id="sender" placeholder="Name" value="User">
+    <input id="message" placeholder="Message">
+    <button onclick="sendMessage()">Send</button>
+    <ul id="messages"></ul>
+
+    <script>
+        const stomp = new StompJs.Client({
+            webSocketFactory: () => new SockJS('/ws'),
+            reconnectDelay: 3000
+        });
+
+        stomp.onConnect = () => {
+            stomp.subscribe('/topic/messages', frame => {
+                const message = JSON.parse(frame.body);
+                const item = document.createElement('li');
+                item.textContent = `${message.sender}: ${message.text}`;
+                document.getElementById('messages').appendChild(item);
+            });
+        };
+
+        stomp.activate();
+
+        function sendMessage() {
+            const sender = document.getElementById('sender').value;
+            const text = document.getElementById('message').value;
+            stomp.publish({
+                destination: '/app/chat',
+                body: JSON.stringify({sender, text})
+            });
+            document.getElementById('message').value = '';
+        }
+    </script>
+</body>
+</html>

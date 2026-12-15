@@ -10,6 +10,7 @@ Hands-on, runnable demos for learning system design concepts. Each example focus
 | Demo | Concepts | Run |
 |---|---|---|
 | [Read scaling](read-scaling-demo/) | Indexes, keyset pagination, connection pools, read replicas, caching, denormalization, feed fan-out, sharding | `cd read-scaling-demo && mvn package && java -jar target/read-scaling-demo-1.0.0.jar` |
+| [GraphQL with Java](graphql-java-demo/) | Spring for GraphQL, queries, mutations, DataLoader batching, N+1, WebSocket chat | `cd graphql-java-demo && mvn spring-boot:run` |
 
 ## Read scaling overview
 
@@ -42,4 +43,4 @@ mvn package
 java -jar target/read-scaling-demo-1.0.0.jar
 ```
 
-All examples are local in-memory simulations; they do not require a database, Redis, or cloud account. They illustrate behavior and trade-offs, not production performance benchmarks. See each demo's README for details and limitations.
+The read-scaling examples are local in-memory simulations; they do not require a database, Redis, or cloud account. The GraphQL demo uses an in-memory H2 database. These projects illustrate behavior and trade-offs, not production performance benchmarks. See each demo's README for details and limitations.

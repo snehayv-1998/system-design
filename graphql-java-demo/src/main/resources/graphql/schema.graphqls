@@ -1,0 +1,36 @@
+type Author {
+    id: ID!
+    name: String!
+}
+
+type Book {
+    id: ID!
+    title: String!
+    author: Author!
+    authorUnsafe: Author!
+    authorDataLoader: Author!
+    year: Int
+}
+
+input CreateBookInput {
+    title: String!
+    author: String!
+    year: Int
+}
+
+input UpdateBookInput {
+    title: String
+    author: String
+    year: Int
+}
+
+type Query {
+    books: [Book!]!
+    bookById(id: ID!): Book
+}
+
+type Mutation {
+    createBook(input: CreateBookInput!): Book!
+    updateBook(id: ID!, input: UpdateBookInput!): Book
+    deleteBook(id: ID!): Boolean!
+}
